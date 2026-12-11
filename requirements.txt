@@ -4,3 +4,4 @@ matplotlib>=3.7
 seaborn>=0.13
 scipy>=1.10
 jupyter
+statsmodels>=0.14

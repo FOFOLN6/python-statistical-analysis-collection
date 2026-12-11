@@ -1,11 +1,13 @@
 # Python Statistical Analysis Collection
 
-Two statistics projects in Python. Each one starts from a real question, cleans and explores the data, and uses statistics or simulation to answer it.
+Four statistics projects in Python. Each one starts from a real question, cleans and explores the data, and uses statistics or simulation to answer it.
 
 | # | Project | Question | Methods |
 |---|---|---|---|
 | 01 | [Health, Exercise and Weight Goals of U.S. Adults](01-cdc-brfss-health-data-analysis/) | How do smoking, BMI, exercise and weight goals differ across 20,000 CDC survey respondents? | Descriptive statistics, feature engineering, chi-square test, data-quality checks |
 | 02 | [Was Kobe Bryant Really "On Fire"?](02-kobe-bryant-hot-hand-simulation/) | Are a star player's shooting streaks evidence of a "hot hand", or just chance? | Conditional probability, Monte Carlo simulation (10,000 runs) |
+| 03 | [Does Smoking During Pregnancy Lower Birth Weight?](03-smoking-and-birth-weight-inference/) | Is the weight gap between babies of smokers and non-smokers larger than chance? | Welch's t-test, confidence intervals, chi-square test |
+| 04 | [Do Better-Looking Professors Get Better Evaluations?](04-professor-evaluation-regression/) | What predicts a professor's course evaluation score? | Multiple linear regression, dummy variables, backward selection, residual diagnostics |
 
 ---
 
@@ -26,6 +28,21 @@ Two statistics projects in Python. Each one starts from a real question, cleans 
 - 95% of 10,000 simulated independent shooters had a streak at least as long as Kobe's longest (4).
 - **Conclusion:** no evidence of a hot hand in this sample.
 
+## 03 · Does Smoking During Pregnancy Lower Birth Weight?
+
+![Birth weight by smoking status](03-smoking-and-birth-weight-inference/images/birth_weight_by_smoking.png)
+
+- Babies of smokers were **0.32 lb (5 oz) lighter on average** (p = 0.02; 95% CI 0.05 to 0.58 lb).
+- The low-birth-weight rate was higher for smokers (14.3% vs 10.5%), but not significantly so with only 126 smokers.
+
+## 04 · Do Better-Looking Professors Get Better Evaluations?
+
+![Final model coefficients](04-professor-evaluation-regression/images/final_model_coefficients.png)
+
+- Each extra point of beauty rating is linked to **+0.05** on a 5-point score, even after controlling for gender, age and course type.
+- For the same beauty rating, male professors score about **0.2 points higher**.
+- The final model (8 predictors, chosen by backward selection) explains about 17% of the variation.
+
 ---
 
 ## Repository Structure
@@ -42,6 +59,16 @@ python-statistical-analysis-collection/
 │   ├── images/
 │   ├── kobe_hot_hand_probability_simulation.ipynb
 │   └── README.md
+├── 03-smoking-and-birth-weight-inference/
+│   ├── data/nc.csv
+│   ├── images/
+│   ├── smoking_and_birth_weight_inference.ipynb
+│   └── README.md
+├── 04-professor-evaluation-regression/
+│   ├── data/evals.csv
+│   ├── images/
+│   ├── professor_evaluation_regression.ipynb
+│   └── README.md
 ├── requirements.txt
 └── README.md
 ```
@@ -55,11 +82,11 @@ pip install -r requirements.txt
 jupyter notebook
 ```
 
-Open either project folder and run its notebook from top to bottom. The data is included, so no internet connection is needed.
+Open any project folder and run its notebook from top to bottom. The data is included, so no internet connection is needed.
 
 ## Tools
 
-Python · pandas · NumPy · Matplotlib · seaborn · SciPy · Jupyter
+Python · pandas · NumPy · Matplotlib · seaborn · SciPy · statsmodels · Jupyter
 
 ## Author
 
