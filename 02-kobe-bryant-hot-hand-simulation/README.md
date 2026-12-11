@@ -1,155 +1,44 @@
-Testing the Hot Hand: A Probability Simulation of Kobe Bryant's Shooting Streaks
+# Was Kobe Bryant Really "On Fire"? Testing the Hot Hand with Simulation
 
-Project Overview
+Basketball fans believe in the **hot hand**: after a few makes, a player is more likely to make the next shot. This project tests that belief with Kobe Bryant's 133 shots in the 2009 NBA Finals.
 
-This project investigates the basketball "hot hand" phenomenon using Kobe Bryant's shot-by-shot results from the 2009 NBA Finals. Python is used to calculate shooting streaks and compare Kobe's observed streak distribution with the results of a simulated independent shooter who has the same approximate shooting percentage.
+## Question
 
-The analysis introduces probability concepts through a practical sports example and demonstrates how simulation can provide a reference model for interpreting observed data.
+Are Kobe's shooting streaks longer or more common than those of a shooter whose shots are completely independent?
 
-Research Question
+## Approach
 
-Do Kobe Bryant's shooting streaks in the 2009 NBA Finals appear longer or more frequent than the streaks expected from an independent shooter with a 45% probability of making each shot?
+1. **Measure streaks:** count made shots in a row before each miss.
+2. **Conditional probability:** compare Kobe's hit rate right after a make with his hit rate right after a miss (within the same game).
+3. **Monte Carlo simulation:** simulate 10,000 independent shooters with Kobe's hit rate (43.6%) over 133 shots and see where Kobe's real results fall.
 
-Objectives
+## Results
 
-Distinguish between independent and dependent events
+| Statistic | Kobe | Independent shooter (median of 10,000 runs) | Runs at least as streaky as Kobe |
+|---|---|---|---|
+| Longest streak | 4 | 5 | 95% |
+| Average streak length | 0.77 | 0.77 | 50% |
+| Share of streaks with 2+ makes | 17.3% | 18.9% | 64% |
 
-Explore fair and weighted random processes through coin-flip simulations
+| Previous shot | Kobe's hit rate on the next shot |
+|---|---|
+| Make | 36.4% (55 shots) |
+| Miss | 47.9% (73 shots) |
 
-Create a reusable Python function to calculate shooting streak lengths
+![Hot hand simulation](images/hot_hand_simulation.png)
 
-Describe the distribution of observed shooting streaks
+## Conclusion
 
-Simulate an independent shooter with a 45% hit probability
+Kobe's streaks are exactly what chance produces, and a make did not make his next shot more likely. **There is no evidence of a hot hand in this sample.**
 
-Compare simulated results with Kobe Bryant's observed results
+**Limitations:** 133 shots is a small sample, and shot difficulty is not controlled for. A player who feels "hot" may take harder shots, which could hide a small real effect. Later research that adjusts for shot difficulty has found a modest hot-hand effect in much larger datasets.
 
-Interpret probabilistic evidence without implying causation
+## Data
 
-Dataset
+Shot-by-shot results for Kobe Bryant in the five games of the 2009 NBA Finals (L.A. Lakers vs Orlando Magic): game, quarter, time, play description, and result (H = hit, M = miss). Source: OpenIntro.
 
-Each row represents one of Kobe Bryant's 133 field-goal attempts across five games in the 2009 NBA Finals.
+## Files
 
-Important fields include:
-
-Variable
-
-Description
-
-game
-
-Finals game number
-
-quarter
-
-Quarter or overtime period
-
-time
-
-Time remaining when the shot was attempted
-
-description
-
-Description of the shot attempt
-
-basket
-
-Shot result: hit (H) or miss (M)
-
-The dataset is distributed through an OpenIntro educational dataset repository.
-
-Tools and Libraries
-
-Python
-
-Jupyter Notebook
-
-pandas and NumPy
-
-Matplotlib
-
-requests
-
-Methodology
-
-1. Data preparation
-
-The notebook inspects the five Finals games, converts the overtime label into a sortable value, and orders the observations by game and period so the shot sequence can be analyzed correctly.
-
-2. Streak calculation
-
-A custom calc_streak() function counts consecutive made baskets until a miss occurs. Under this definition:
-
-A streak of 0 means an immediate miss.
-
-A streak of 1 means one made basket followed by a miss.
-
-Longer values represent consecutive makes before the next miss.
-
-3. Probability simulations
-
-The notebook first demonstrates random sampling with fair and unfair coin simulations. It then simulates 133 independent basketball shots using:
-
-$$
-P(\text{hit}) = 0.45, \qquad P(\text{miss}) = 0.55
-$$
-
-4. Comparison
-
-Bar charts and descriptive statistics are used to compare Kobe's observed streak lengths with those produced by the simulated independent shooter.
-
-Key Findings
-
-Kobe's observed streak-length distribution is right-skewed, with short streaks occurring most frequently.
-
-His longest observed streak in this dataset was four consecutive made baskets.
-
-A single simulated independent shooter commonly produces a similarly right-skewed distribution dominated by streaks of zero and one.
-
-In this exploratory comparison, Kobe's streak pattern does not appear clearly different from a sequence of independent shots with the same approximate shooting percentage.
-
-Because an individual simulation changes each time it is run, this comparison is illustrative rather than a formal hypothesis test. Repeating the simulation many times would provide stronger evidence about how unusual Kobe's observed streaks were under the independence model.
-
-Repository Structure
-
-02-kobe-bryant-hot-hand-simulation/
-├── README.md
-└── kobe_hot_hand_probability_simulation.ipynb
-
-How to Run
-
-Clone or download the repository.
-
-Open kobe_hot_hand_probability_simulation.ipynb in Jupyter Notebook, JupyterLab, or Google Colab.
-
-Install the required libraries if necessary:
-
-pip install numpy pandas matplotlib requests
-
-Run the notebook from top to bottom. An internet connection is required when the notebook initially retrieves the dataset.
-
-Skills Demonstrated
-
-Probability and independence
-
-Random simulation with NumPy
-
-Data preparation and sorting
-
-Custom Python functions
-
-Discrete distribution analysis
-
-Comparative data visualization
-
-Evidence-based interpretation
-
-Possible Extension
-
-Run the independent-shooter simulation thousands of times, record a statistic such as the maximum streak or the number of long streaks in each run, and calculate how often the simulated statistic is at least as extreme as Kobe's observed result.
-
-Acknowledgements
-
-This project was completed as an educational probability lab. The original lab was adapted by David Akman and Imran Ture from OpenIntro materials by Andrew Bray and Mine Çetinkaya-Rundel. The completed Python analysis, responses, interpretations, and portfolio documentation are presented for learning and professional-development purposes.
-
-
+- `kobe_hot_hand_probability_simulation.ipynb` – full analysis
+- `data/kobe.csv` – dataset
+- `images/` – charts
